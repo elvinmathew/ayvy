@@ -7,7 +7,7 @@ import axios from "axios";
 // ==========================================
 
 const api = axios.create({
-    baseURL: "https://ayvy.onrender.com"
+    baseURL: "https://ayvy.onrender.com/api"
 });
 
 
