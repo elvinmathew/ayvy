@@ -1,24 +1,17 @@
 // Import Axios
 import axios from "axios";
 
-
 // ==========================================
 // Create Axios Instance
 // ==========================================
+
+const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 
 const api = axios.create({
     baseURL: isLocal
         ? "http://localhost:5000/api"
         : "https://ayvy.onrender.com/api"
 });
-
-
-
-
-
-
-
-
 
 // ==========================================
 // Request Interceptor
@@ -46,7 +39,6 @@ api.interceptors.request.use(
 
 );
 
-
 // ==========================================
 // Response Interceptor
 // Handle Invalid / Expired JWT Token
@@ -59,7 +51,6 @@ api.interceptors.response.use(
         return response;
     },
 
-
     // If response contains an error
     (error) => {
 
@@ -69,7 +60,6 @@ api.interceptors.response.use(
             // Remove saved login information
             localStorage.removeItem("token");
             localStorage.removeItem("user");
-
 
             // Redirect user to login page
             if (window.location.pathname !== "/login") {
@@ -82,7 +72,6 @@ api.interceptors.response.use(
     }
 
 );
-
 
 // ==========================================
 // Export API
