@@ -1,0 +1,198 @@
+/* ========================================
+   BASE & TYPOGRAPHY (MAROON & AMBER THEME)
+======================================== */
+
+:root {
+    --ayvy-bg: #fffbeb;             /* Warm Soft Amber Cream */
+    --ayvy-surface: #ffffff;
+    --ayvy-ink: #291815;            /* Deep Warm Espresso/Charcoal */
+    --ayvy-muted: #785a50;
+    --ayvy-border: #fde68a;         /* Soft Amber Gold Border */
+    --ayvy-primary: #881337;        /* Traditional Deep Maroon / Kumkum */
+    --ayvy-primary-hover: #70102d;
+    --ayvy-accent: #d97706;         /* Rich Amber Gold */
+}
+
+body {
+    background-color: var(--ayvy-bg);
+    color: var(--ayvy-ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ========================================
+   SANSKRITIZED BRAND TITLE (AyVy)
+======================================== */
+
+.brand-sanskrit {
+    font-family: "Rozha One", serif;
+    letter-spacing: 0.8px;
+}
+
+/* ========================================
+   CUSTOM NAVBAR (DEEP MAROON + AMBER BORDER)
+======================================== */
+
+.ayvyay-navbar {
+    background: linear-gradient(90deg, #4c0519 0%, #881337 100%);
+    border-bottom: 3px solid #f59e0b;
+    padding: 0.75rem 0;
+}
+
+/* ========================================
+   BUTTONS & INPUTS OVERRIDE
+======================================== */
+
+.btn-primary {
+    background-color: var(--ayvy-primary);
+    border-color: var(--ayvy-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.55rem 1.1rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--ayvy-primary-hover);
+    border-color: var(--ayvy-primary-hover);
+    color: #ffffff;
+}
+
+.btn-accent {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+    color: #451a03;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.btn-accent:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    color: var(--ayvy-primary);
+    border-color: var(--ayvy-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--ayvy-primary);
+    border-color: var(--ayvy-primary);
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #fcd34d;
+    padding: 0.6rem 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ayvy-primary);
+    box-shadow: 0 0 0 0.2rem rgba(136, 19, 55, 0.16);
+}
+
+/* ========================================
+   LOGIN / REGISTER PAGE
+======================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at top left, #fef3c7 0%, #fffbeb 48%, #ffe4e6 100%);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--ayvy-border);
+    border-top: 4px solid var(--ayvy-primary);
+    border-radius: 20px;
+    background: var(--ayvy-surface);
+}
+
+/* ========================================
+   DASHBOARD STAT CARDS & ICON BADGES
+======================================== */
+
+.stat-card {
+    border: 1px solid var(--ayvy-border);
+    border-radius: 16px;
+    background-color: var(--ayvy-surface);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(136, 19, 55, 0.08) !important;
+}
+
+.icon-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.badge-income {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-expense {
+    background-color: #ffe4e6;
+    color: #9f1239;
+}
+
+.badge-balance {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+/* ========================================
+   CARDS & TABLES
+======================================== */
+
+.card {
+    border: 1px solid var(--ayvy-border);
+    border-radius: 16px;
+}
+
+.form-card {
+    max-width: 620px;
+    border-top: 4px solid var(--ayvy-primary);
+}
+
+.table thead th {
+    background-color: #fef9c3;
+    color: #78350f;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--ayvy-border);
+    white-space: nowrap;
+    padding: 0.85rem 1rem;
+}
+
+.table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+a {
+    color: var(--ayvy-primary);
+}
+
+a:hover {
+    color: var(--ayvy-primary-hover);
+}
