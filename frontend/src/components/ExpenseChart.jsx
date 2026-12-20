@@ -9,22 +9,20 @@ import {
 } from "recharts";
 
 const COLORS = [
-  "#6366f1",
-  "#10b981",
+  "#7b112c",
+  "#198754",
   "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
-  "#ec4899",
+  "#0d6efd",
+  "#6f42c1",
+  "#0dcaf0",
+  "#fd7e14",
 ];
 
 const ExpenseChart = ({ transactions = [] }) => {
-  // Filter only expenses (if your transactions have a "type" field)
   const expenses = transactions.filter(
-    (t) => !t.type || t.type.toLowerCase() === "expense"
+    (t) => t.type && t.type.toLowerCase() === "expense"
   );
 
-  // Group total amount by category
   const categoryTotals = expenses.reduce((acc, item) => {
     const cat = item.category || "Other";
     acc[cat] = (acc[cat] || 0) + Number(item.amount || 0);
@@ -36,42 +34,49 @@ const ExpenseChart = ({ transactions = [] }) => {
     value,
   }));
 
-  if (data.length === 0) {
-    return (
-      <div className="p-6 text-center bg-white rounded-xl shadow border border-gray-100">
-        <p className="text-gray-500">Add an expense to see your category chart!</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="p-6 bg-white rounded-xl shadow border border-gray-100">
-      <h2 className="text-lg font-semibold text-gray-800 mb-4">
-        Expenses by Category
-      </h2>
-      <div className="w-full h-72">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={data}
-              cx="50%"
-              cy="50%"
-              innerRadius={60}
-              outerRadius={95}
-              paddingAngle={4}
-              dataKey="value"
-            >
-              {data.map((_, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
+    <div className="card shadow-sm mt-4">
+      <div className="card-header bg-white py-3">
+        <h5 className="mb-0 fw-bold">Expenses by Category</h5>
+      </div>
+      <div className="card-body">
+        {data.length === 0 ? (
+          <p className="text-muted mb-0">
+            Add an expense transaction to see your category breakdown chart.
+          </p>
+        ) : (
+          <div style={{ width: "100%", height: 280 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={data}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={95}
+                  paddingAngle={4}
+                  dataKey="value"
+                >
+                  {data.map((_, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={COLORS[index % COLORS.length]}
+                    />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(value) =>
+                    new Intl.NumberFormat("en-IN", {
+                      style: "currency",
+                      currency: "INR",
+                    }).format(value)
+                  }
                 />
-              ))}
-            </Pie>
-            <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
-            <Legend />
-          </PieChart>
-        </ResponsiveContainer>
+                <Legend />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        )}
       </div>
     </div>
   );

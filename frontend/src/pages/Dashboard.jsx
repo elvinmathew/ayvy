@@ -24,7 +24,7 @@ export default function Dashboard() {
     useEffect(() => {
         Promise.all([
             api.get("/transactions/summary"),
-            api.get("/transactions", { params: { page: 1, limit: 5 } })
+            api.get("/transactions", { params: { page: 1, limit: 50 } })
         ])
             .then(([summaryRes, listRes]) => {
                 setSummary(summaryRes.data);
@@ -66,7 +66,6 @@ export default function Dashboard() {
             <Navbar />
 
             <main className="container py-4">
-                {/* Top Header — No Add Button Here */}
                 <div className="mb-4">
                     <h2 className="fw-bold mb-1">Financial Overview</h2>
                     <p className="text-muted mb-0">
@@ -99,6 +98,8 @@ export default function Dashboard() {
                     ))}
                 </div>
 
+                <ExpenseChart transactions={transactions} />
+
                 <div className="card shadow-sm mt-4 overflow-hidden">
                     <div className="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                         <h5 className="mb-0 fw-bold">Recent Transactions</h5>
@@ -124,7 +125,7 @@ export default function Dashboard() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {transactions.map((transaction) => (
+                                        {transactions.slice(0, 5).map((transaction) => (
                                             <tr key={transaction._id}>
                                                 <td className="text-muted">
                                                     {new Date(transaction.date).toLocaleDateString("en-IN")}
@@ -160,7 +161,6 @@ export default function Dashboard() {
                     </div>
                 </div>
 
-                {/* Add Transaction Button Placed at the Bottom */}
                 <div className="d-flex justify-content-end mt-4">
                     <Link className="btn btn-primary" to="/transaction/new">
                         <i className="bi bi-plus-circle me-2"></i>
