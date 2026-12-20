@@ -7,7 +7,9 @@ import axios from "axios";
 // ==========================================
 
 const api = axios.create({
-    baseURL: "https://ayvy.onrender.com/api"
+    baseURL: isLocal
+        ? "http://localhost:5000/api"
+        : "https://ayvy.onrender.com/api"
 });
 
 

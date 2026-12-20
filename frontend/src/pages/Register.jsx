@@ -53,30 +53,13 @@ export default function Register() {
         try {
 
             // Send registration data to backend
-            const response = await api.post(
+            await api.post(
                 "/auth/register",
                 form
             );
 
-            const data = response.data;
-
-
-            // Save JWT token in localStorage
-            localStorage.setItem(
-                "token",
-                data.token
-            );
-
-
-            // Save user information
-            localStorage.setItem(
-                "user",
-                JSON.stringify(data.user)
-            );
-
-
-            // Redirect to Dashboard
-            navigate("/");
+            // Redirect to Login page after registration
+            navigate("/login");
 
         } catch (error) {
 
@@ -114,11 +97,9 @@ export default function Register() {
                     </h2>
 
 
-<p className="text-center text-muted mb-4">
-    Create your <span className="brand-sanskrit text-dark">अyVy (आय-व्यय)</span> account
-</p>
-
-
+                    <p className="text-center text-muted mb-4">
+                        Create your <span className="brand-sanskrit text-dark">अyVy (आय-व्यय)</span> account
+                    </p>
 
 
                     {/* Error Message */}
@@ -213,7 +194,7 @@ export default function Register() {
 
                             <i className="bi bi-person-plus me-2"></i>
 
-                            Register
+                            Create Account
 
                         </button>
 

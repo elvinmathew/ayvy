@@ -26,7 +26,7 @@ export default function Dashboard() {
             api.get("/transactions/summary"),
             api.get("/transactions", { params: { page: 1, limit: 50 } })
         ])
-            .then(([summaryRes, listRes]) => {
+            .then(([summaryRes, listRes]) => {  //destructuring
                 setSummary(summaryRes.data);
                 setTransactions(listRes.data.transactions);
                 setError("");
